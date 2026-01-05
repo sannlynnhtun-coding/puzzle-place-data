@@ -1,27 +1,33 @@
 **Project Name:** Puzzle Place
 **Type:** Web-Based Game Application
-**Tech Stack:** React, Tailwind CSS, Supabase (for Database/Auth), Lucide React (Icons).
+**Tech Stack:** 
+* **Frontend:** React, Tailwind CSS, Lucide React (Icons)
+* **Backend:** Express.js / NestJS / ASP.NET Core Web API
+* **Database:** MySQL / PostgreSQL / MSSQL
 
 **Project Overview:**
 Create a web application called "Puzzle Place". It is a platform where users can create their own "Deal or No Deal" style game events. Other users can join these events and play the game to win prizes. The prizes can be real money amounts, physical items, or "joke/gag" items.
 
 **Core Features & Requirements:**
 
-**1. Database Schema (Supabase)**
+**1. Database Schema**
 Please set up the following tables:
 
-* **Profiles:** (Standard user table).
-* **Game_Events:**
-* `id`, `creator_id`, `event_name`, `description`, `created_at`.
+* **Tbl_User:** User authentication and profile information.
+* `UserID`, `UserName`, `PasswordHash`, `DisplayName`, `CreatedAt`.
 
 
-* **Prize_Pool:**
-* `id`, `event_id`, `name` (e.g., "$100" or "Old Shoe"), `value` (numeric, use 0 for jokes/blanks), `is_blank` (boolean).
+* **Tbl_GameEvent:** Game event templates.
+* `EventID`, `CreatorUserID`, `EventName`, `Description`, `IsActive`, `CreatedAt`.
+
+
+* **Tbl_EventPrizePool:** Prizes for each event.
+* `PrizeID`, `EventID`, `PrizeName`, `PrizeValue` (numeric, use 0 for jokes/blanks), `DisplayOrder`, `IsBlank` (boolean).
 * *Constraint:* Created prizes are stored in order from Highest Value to Lowest Value.
 
 
-* **Game_History:**
-* `id`, `event_id`, `player_id`, `won_prize_name`, `won_prize_value`, `played_at`.
+* **Tbl_GameHistory:** Game play history and results.
+* `HistoryID`, `EventID`, `PlayerUserID`, `WonPrizeName`, `WonPrizeValue`, `PlayedAt`.
 
 
 
